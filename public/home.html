@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Tienda DASW - Catálogo</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <link rel="stylesheet" href="vendor/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/css/fontawesome-all.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+      <a class="navbar-brand nav-item nav-link active" href="home.html">DASW</a>
+
+      <div class="flex-grow-1"></div>
+
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="admin.html">
+              <i class="fas fa-cog"></i>
+              Administración
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shopping-cart.html" id="cartLink">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="badge badge-dark js-cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="jumbotron jumbotron-fluid bg-dark text-white text-center py-4 mb-4">
+      <div class="container">
+        <h1 class="display-5">Tienda DASW</h1>
+        <p class="lead mb-0">Catálogo conectado a la API de la Práctica 3</p>
+      </div>
+    </div>
+
+    <div class="container mb-4">
+      <div id="catalogStatus"></div>
+      <div id="mainList" class="row"></div>
+    </div>
+
+    <nav aria-label="Page navigation" id="paginationContainer" class="mb-2"></nav>
+    <p class="text-center text-muted mb-5" id="pageIndicator"></p>
+
+    <!-- Modal: agregar al carrito -->
+    <div class="modal fade" id="addToCartModal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalProductTitle">Producto</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="text-center mb-3">
+              <img id="modalProductImg" src="" alt="" style="max-height: 140px" class="img-fluid rounded" />
+            </div>
+            <p class="text-center font-weight-bold" id="modalProductPrice"></p>
+            <p class="text-center" id="modalStockMsg"></p>
+
+            <div class="form-group">
+              <label for="modalQuantityInput">Cantidad</label>
+              <input type="number" class="form-control" id="modalQuantityInput" min="1" value="1" />
+            </div>
+            <div class="alert alert-danger d-none" id="modalErrorMsg"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-dark" id="modalConfirmBtn">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <!-- jQuery, Popper y Bootstrap JS (necesarios para el modal) - servidos localmente -->
+    <script src="vendor/js/jquery.slim.min.js"></script>
+    <script src="vendor/js/popper.min.js"></script>
+    <script src="vendor/js/bootstrap.min.js"></script>
+
+    <!-- JavaScript propio de la práctica (módulos ES) -->
+    <script type="module" src="js/catalog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Tienda DASW - Administración</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <link rel="stylesheet" href="vendor/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/css/fontawesome-all.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+      <a class="navbar-brand nav-item nav-link" href="home.html">DASW</a>
+
+      <div class="flex-grow-1"></div>
+
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="admin.html">
+              <i class="fas fa-cog"></i>
+              Administración
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shopping-cart.html">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="badge badge-dark js-cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="jumbotron jumbotron-fluid bg-dark text-white text-center py-4 mb-4">
+      <div class="container">
+        <h1 class="display-5">Administración de productos</h1>
+        <p class="lead mb-0">
+          Alta, edición y eliminación de productos del catálogo
+          (<span class="font-weight-bold">opcional</span>, no afecta la calificación).
+        </p>
+      </div>
+    </div>
+
+    <div class="container mb-5" style="max-width: 960px">
+      <div id="adminStatus" class="mb-3"></div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Catálogo</h4>
+        <button type="button" class="btn btn-dark" id="newProductBtn">
+          <i class="fas fa-plus"></i> Nuevo producto
+        </button>
+      </div>
+
+      <!-- Formulario de alta / edición -->
+      <div class="card mb-4 d-none" id="productFormCard">
+        <div class="card-body">
+          <h5 class="card-title" id="productFormTitle">Nuevo producto</h5>
+
+          <form id="productForm" novalidate>
+            <input type="hidden" id="productUuid" value="" />
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="fieldTitle">Título</label>
+                <input type="text" class="form-control" id="fieldTitle" maxlength="120" />
+              </div>
+              <div class="form-group col-md-6">
+                <label for="fieldCategory">Categoría</label>
+                <input type="text" class="form-control" id="fieldCategory" maxlength="60" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldDescription">Descripción</label>
+              <textarea class="form-control" id="fieldDescription" rows="2" maxlength="500"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldImageUrl">URL de la imagen</label>
+              <input type="text" class="form-control" id="fieldImageUrl" placeholder="https://..." />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-3">
+                <label for="fieldUnit">Unidad</label>
+                <input type="text" class="form-control" id="fieldUnit" placeholder="pieza, kg, bolsa..." />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="fieldStock">Stock</label>
+                <input type="number" class="form-control" id="fieldStock" min="0" step="1" />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="fieldPrice">Precio por unidad (MXN)</label>
+                <input type="number" class="form-control" id="fieldPrice" min="0" step="0.01" />
+              </div>
+            </div>
+
+            <div class="alert alert-danger d-none" id="formErrorMsg"></div>
+
+            <button type="submit" class="btn btn-dark" id="formSubmitBtn">Guardar</button>
+            <button type="button" class="btn btn-outline-secondary" id="formCancelBtn">Cancelar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle bg-white">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Unidad</th>
+              <th class="text-right">Stock</th>
+              <th class="text-right">Precio</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="vendor/js/jquery.slim.min.js"></script>
+    <script src="vendor/js/popper.min.js"></script>
+    <script src="vendor/js/bootstrap.min.js"></script>
+
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>

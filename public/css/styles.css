@@ -1,0 +1,39 @@
+/* Práctica 4 — estilos propios, además de Bootstrap 4 (cargado por CDN) */
+
+body {
+  background-color: #f7f8fa;
+}
+
+.card {
+  transition: box-shadow 0.15s ease-in-out;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card-img-top {
+  max-height: 180px;
+  object-fit: cover;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  background: #212529;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 1080;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.qty-input {
+  width: 80px;
+}

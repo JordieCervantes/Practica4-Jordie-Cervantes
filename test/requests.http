@@ -1,0 +1,217 @@
+@host = http://localhost:8080
+@user = ana
+
+###############################################################################
+# PRODUCTOS (consumidos por home.html / catalog.js)
+###############################################################################
+
+### 1. Catálogo paginado - página 1 (4 productos)
+GET {{host}}/api/products?page=1&limit=4
+
+### 2. Catálogo paginado - página 2
+GET {{host}}/api/products?page=2&limit=4
+
+### 3. Catálogo paginado - última página (parcial: 9 productos / 4 por página)
+GET {{host}}/api/products?page=3&limit=4
+
+### 4. Filtro por título
+GET {{host}}/api/products?title=man
+
+### 5. Filtro por categoría
+GET {{host}}/api/products?category=fruta
+
+### 6. Detalle de un producto existente
+GET {{host}}/api/products/0d2873d5-6625-4190-8d82-386983bee97e
+
+### 7. [ERROR 404] Detalle de un producto inexistente
+GET {{host}}/api/products/id-que-no-existe
+
+
+###############################################################################
+# CARRITO (consumido por el modal de home.html y por shopping-cart.html / cart.js)
+###############################################################################
+
+### 8. [ERROR 400] Carrito sin header x-user
+GET {{host}}/api/cart
+
+### 9. Carrito vacío del usuario de prueba
+GET {{host}}/api/cart
+x-user: {{user}}
+
+### 10. Agregar un producto al carrito (201 Created)
+POST {{host}}/api/cart/items
+x-user: {{user}}
+Content-Type: application/json
+
+{ "productId": "0d2873d5-6625-4190-8d82-386983bee97e", "quantity": 2 }
+
+### 11. Agregar el MISMO producto otra vez (incrementa quantity, no duplica - 200)
+POST {{host}}/api/cart/items
+x-user: {{user}}
+Content-Type: application/json
+
+{ "productId": "0d2873d5-6625-4190-8d82-386983bee97e", "quantity": 1 }
+
+### 12. Ver carrito con item enriquecido (title, imageUrl, pricePerUnit, subtotal, total)
+GET {{host}}/api/cart
+x-user: {{user}}
+
+### 13. [ERROR 409] Intentar exceder el stock disponible
+# "Pera" tiene stock 0 en el catálogo semilla.
+POST {{host}}/api/cart/items
+x-user: {{user}}
+Content-Type: application/json
+
+{ "productId": "c2c8ea5d-bec1-4322-a234-0a7f54db355e", "quantity": 1 }
+
+### 14. [ERROR 400] Agregar con cantidad inválida (negativa)
+POST {{host}}/api/cart/items
+x-user: {{user}}
+Content-Type: application/json
+
+{ "productId": "0d2873d5-6625-4190-8d82-386983bee97e", "quantity": -1 }
+
+### 15. [ERROR 404] Agregar producto inexistente al carrito
+POST {{host}}/api/cart/items
+x-user: {{user}}
+Content-Type: application/json
+
+{ "productId": "id-que-no-existe", "quantity": 1 }
+
+### 16. [ERROR 400] PATCH con cantidad inválida (negativa)
+PATCH {{host}}/api/cart/items/0d2873d5-6625-4190-8d82-386983bee97e
+x-user: {{user}}
+Content-Type: application/json
+
+{ "quantity": -1 }
+
+### 17. [ERROR 409] PATCH que excede el stock disponible
+PATCH {{host}}/api/cart/items/0d2873d5-6625-4190-8d82-386983bee97e
+x-user: {{user}}
+Content-Type: application/json
+
+{ "quantity": 999 }
+
+### 18. PATCH que cambia la cantidad correctamente (200)
+PATCH {{host}}/api/cart/items/0d2873d5-6625-4190-8d82-386983bee97e
+x-user: {{user}}
+Content-Type: application/json
+
+{ "quantity": 5 }
+
+### 19. PATCH con quantity: 0 elimina la entrada del carrito (204 No Content)
+PATCH {{host}}/api/cart/items/0d2873d5-6625-4190-8d82-386983bee97e
+x-user: {{user}}
+Content-Type: application/json
+
+{ "quantity": 0 }
+
+### 20. Carrito vacío tras eliminar la única entrada
+GET {{host}}/api/cart
+x-user: {{user}}
+
+### 21. Agregar un producto para luego eliminarlo con DELETE
+POST {{host}}/api/cart/items
+x-user: {{user}}
+Content-Type: application/json
+
+{ "productId": "e40680af-8e0e-4949-9631-f16f7132f5b3", "quantity": 2 }
+
+### 22. Eliminar una entrada del carrito (DELETE, 204 No Content)
+DELETE {{host}}/api/cart/items/e40680af-8e0e-4949-9631-f16f7132f5b3
+x-user: {{user}}
+
+### 23. [ERROR 404] Eliminar una entrada que ya no está en el carrito
+DELETE {{host}}/api/cart/items/e40680af-8e0e-4949-9631-f16f7132f5b3
+x-user: {{user}}
+
+
+###############################################################################
+# ADMINISTRACIÓN DE PRODUCTOS (opcional, consumido por admin.html / admin.js)
+###############################################################################
+
+### 24. Crear un producto (201 Created)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "title": "Galletas de Avena",
+  "description": "Galletas artesanales de avena, paquete de 6.",
+  "imageUrl": "https://images.freeimages.com/images/large-previews/galletas.jpg",
+  "unit": "paquete",
+  "stock": 12,
+  "pricePerUnit": 35,
+  "category": "Snack"
+}
+
+### 25. [ERROR 400] Crear un producto con título vacío
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "x",
+  "imageUrl": "x",
+  "unit": "x",
+  "stock": 1,
+  "pricePerUnit": 1,
+  "category": "x"
+}
+
+### 26. [ERROR 400] Crear un producto con stock negativo
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "title": "x",
+  "description": "x",
+  "imageUrl": "x",
+  "unit": "x",
+  "stock": -5,
+  "pricePerUnit": 1,
+  "category": "x"
+}
+
+### 27. Editar un producto existente (200 OK)
+# Sustituye el id por uno real devuelto por la petición 24.
+PUT {{host}}/api/products/REEMPLAZA-CON-UN-UUID-REAL
+Content-Type: application/json
+
+{
+  "title": "Galletas de Avena",
+  "description": "Galletas artesanales de avena, paquete de 6 (actualizado).",
+  "imageUrl": "https://images.freeimages.com/images/large-previews/galletas.jpg",
+  "unit": "paquete",
+  "stock": 20,
+  "pricePerUnit": 38,
+  "category": "Snack"
+}
+
+### 28. [ERROR 404] Editar un producto inexistente
+PUT {{host}}/api/products/id-que-no-existe
+Content-Type: application/json
+
+{
+  "title": "x",
+  "description": "x",
+  "imageUrl": "x",
+  "unit": "x",
+  "stock": 1,
+  "pricePerUnit": 1,
+  "category": "x"
+}
+
+### 29. Eliminar un producto (204 No Content)
+# Sustituye el id por uno real devuelto por la petición 24/27.
+DELETE {{host}}/api/products/REEMPLAZA-CON-UN-UUID-REAL
+
+### 30. [ERROR 404] Eliminar un producto que ya no existe
+DELETE {{host}}/api/products/id-que-no-existe
+
+
+###############################################################################
+# RUTAS GENERALES
+###############################################################################
+
+### 31. [ERROR 404] Ruta de API no definida
+GET {{host}}/api/ruta-que-no-existe
