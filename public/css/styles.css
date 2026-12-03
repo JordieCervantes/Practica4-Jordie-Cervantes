@@ -1,33 +1,132 @@
-/* Práctica 4 — estilos propios, además de Bootstrap 4 (cargado por CDN) */
+/* Práctica 4 — estilos propios, además de Bootstrap 4 (local).
+   Paleta y tipografía tomadas de la Práctica 1 (Checkpoint), igual que en
+   el mix de la Práctica 1+2: solo cambia la vista, nada de la lógica. */
+
+:root {
+  --cp-indigo: #231942;
+  --cp-magenta: #ff4f7b;
+  --cp-magenta-osc: #e23462;
+  --cp-fondo: #f4f3f8;
+  --cp-texto: #1c1a26;
+  --cp-azul: #00f0ff;
+}
 
 body {
-  background-color: #f7f8fa;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  background-color: var(--cp-fondo);
+  color: var(--cp-texto);
 }
 
+h1, h2, h3, h5, .navbar-brand {
+  font-family: "Chakra Petch", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+}
+
+/* ===== Navbar ===== */
+.navbar.cp-navbar {
+  background-color: var(--cp-indigo) !important;
+}
+.cp-navbar .navbar-brand {
+  font-size: 1.5rem;
+  color: #fff !important;
+}
+.cp-navbar .navbar-brand i {
+  color: var(--cp-magenta);
+}
+.cp-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.cp-navbar .nav-link:hover,
+.cp-navbar .nav-link.active {
+  color: var(--cp-magenta) !important;
+}
+.cp-navbar .badge-dark {
+  background-color: var(--cp-magenta);
+  color: #fff;
+}
+
+/* ===== Hero / jumbotron ===== */
+.cp-hero {
+  background: linear-gradient(120deg, var(--cp-indigo) 0%, #3a2766 100%) !important;
+}
+
+/* ===== Botones de acento ===== */
+.btn-dark.btn-accent,
+.btn-dark.btn-add-cart,
+.btn-dark#modalConfirmBtn,
+.btn-dark.btn-admin-accent {
+  background-color: var(--cp-magenta);
+  border-color: var(--cp-magenta);
+}
+.btn-dark.btn-accent:hover,
+.btn-dark.btn-add-cart:hover,
+.btn-dark#modalConfirmBtn:hover,
+.btn-dark.btn-admin-accent:hover {
+  background-color: var(--cp-magenta-osc);
+  border-color: var(--cp-magenta-osc);
+}
+.btn-dark.btn-add-cart:disabled {
+  background-color: #b9b4c4;
+  border-color: #b9b4c4;
+}
+
+/* ===== Tarjetas de producto ===== */
 .card {
-  transition: box-shadow 0.15s ease-in-out;
+  border: none;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(35, 25, 66, 0.08);
 }
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(35, 25, 66, 0.18);
 }
 .card-img-top {
   max-height: 180px;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 14px 14px 0 0;
+}
+.card .font-weight-bold {
+  color: var(--cp-magenta-osc);
 }
 
+/* ===== Paginación ===== */
+.pagination .page-link {
+  color: var(--cp-indigo);
+}
+.pagination .page-item.active .page-link {
+  background-color: var(--cp-indigo);
+  border-color: var(--cp-indigo);
+  color: #fff;
+}
+
+/* ===== Modal ===== */
+.modal-header {
+  background-color: var(--cp-indigo);
+  color: #fff;
+}
+.modal-header .close {
+  color: #fff;
+  opacity: 0.8;
+}
+
+/* ===== Toast ===== */
 #toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
   transform: translate(-50%, 20px);
-  background: #212529;
+  background: var(--cp-indigo);
   color: #fff;
   padding: 10px 20px;
-  border-radius: 6px;
+  border-radius: 999px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
   z-index: 1080;
+  font-weight: 600;
 }
 #toast.show {
   opacity: 1;
@@ -36,4 +135,10 @@ body {
 
 .qty-input {
   width: 80px;
+}
+
+/* ===== Admin ===== */
+.cp-admin-table thead {
+  background-color: var(--cp-indigo);
+  color: #fff;
 }

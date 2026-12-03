@@ -5,13 +5,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/css/bootstrap.min.css" />
     <link rel="stylesheet" href="vendor/css/fontawesome-all.min.css" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <nav class="navbar navbar-expand navbar-dark bg-dark">
-      <a class="navbar-brand nav-item nav-link" href="home.html">DASW</a>
+    <nav class="navbar navbar-expand navbar-dark cp-navbar">
+      <a class="navbar-brand nav-item nav-link" href="home.html"><i class="fas fa-store"></i> Tienda DASW</a>
 
       <div class="flex-grow-1"></div>
 
@@ -33,7 +35,7 @@
       </div>
     </nav>
 
-    <div class="jumbotron jumbotron-fluid bg-dark text-white text-center py-4 mb-4">
+    <div class="jumbotron jumbotron-fluid cp-hero text-white text-center py-4 mb-4">
       <div class="container">
         <h1 class="display-5">Administración de productos</h1>
         <p class="lead mb-0">
@@ -48,7 +50,7 @@
 
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="mb-0">Catálogo</h4>
-        <button type="button" class="btn btn-dark" id="newProductBtn">
+        <button type="button" class="btn btn-dark btn-admin-accent" id="newProductBtn">
           <i class="fas fa-plus"></i> Nuevo producto
         </button>
       </div>
@@ -99,14 +101,14 @@
 
             <div class="alert alert-danger d-none" id="formErrorMsg"></div>
 
-            <button type="submit" class="btn btn-dark" id="formSubmitBtn">Guardar</button>
+            <button type="submit" class="btn btn-dark btn-admin-accent" id="formSubmitBtn">Guardar</button>
             <button type="button" class="btn btn-outline-secondary" id="formCancelBtn">Cancelar</button>
           </form>
         </div>
       </div>
 
       <div class="table-responsive">
-        <table class="table align-middle bg-white">
+        <table class="table align-middle bg-white cp-admin-table">
           <thead>
             <tr>
               <th>Producto</th>

@@ -5,13 +5,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/css/bootstrap.min.css" />
     <link rel="stylesheet" href="vendor/css/fontawesome-all.min.css" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <nav class="navbar navbar-expand navbar-dark bg-dark">
-      <a class="navbar-brand nav-item nav-link active" href="home.html">DASW</a>
+    <nav class="navbar navbar-expand navbar-dark cp-navbar">
+      <a class="navbar-brand nav-item nav-link active" href="home.html"><i class="fas fa-store"></i> Tienda DASW</a>
 
       <div class="flex-grow-1"></div>
 
@@ -33,7 +35,7 @@
       </div>
     </nav>
 
-    <div class="jumbotron jumbotron-fluid bg-dark text-white text-center py-4 mb-4">
+    <div class="jumbotron jumbotron-fluid cp-hero text-white text-center py-4 mb-4">
       <div class="container">
         <h1 class="display-5">Tienda DASW</h1>
         <p class="lead mb-0">Catálogo conectado a la API de la Práctica 3</p>
@@ -73,7 +75,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-            <button type="button" class="btn btn-dark" id="modalConfirmBtn">Agregar</button>
+            <button type="button" class="btn btn-dark btn-accent" id="modalConfirmBtn">Agregar</button>
           </div>
         </div>
       </div>
